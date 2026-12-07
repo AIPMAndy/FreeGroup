@@ -101,7 +101,7 @@ window.FREEGROUP = {
     contact: "微信 AIPMAndy"
   },
 
-  /* ---------- 6. 备用入口 ----------
+  /* ---------- 7. 备用入口 ----------
      给不想装飞书的人留一条路。enabled 改成 false 就整块隐藏。 */
   alt: {
     enabled: true,
@@ -112,7 +112,23 @@ window.FREEGROUP = {
     qr: null   // 有微信二维码就填 "assets/wechat.png"，没有留 null
   },
 
-  /* ---------- 7. 底部 ---------- */
+  /* ---------- 6. 群里在读 ----------
+     指向站上的长文合集。items 可以随时增删，url 用文章锚点。
+     整块删掉，页面会自动隐藏这一节。 */
+  reads: {
+    title: "群里在读",
+    aside: "5 篇，把会员费用满",
+    items: [
+      { title: "如何榨干 GPT Pro 会员？", note: "12 个用法", url: "https://aipmandy.github.io/zha-gan/#a1" },
+      { title: "如何榨干 Claude Pro 会员？", note: "12 项功能", url: "https://aipmandy.github.io/zha-gan/#a2" },
+      { title: "如何榨干 Muse？", note: "视频生成", url: "https://aipmandy.github.io/zha-gan/#a3" },
+      { title: "如何榨干 Google AI Ultra？", note: "算力与赠金", url: "https://aipmandy.github.io/zha-gan/#a4" },
+      { title: "如何榨干 Obsidian？", note: "不止是笔记", url: "https://aipmandy.github.io/zha-gan/#a5" }
+    ],
+    more: { text: "看完整合集：5 个 AI 会员，把每一分钱用满", url: "https://aipmandy.github.io/zha-gan/" }
+  },
+
+  /* ---------- 8. 底部 ---------- */
   footer: {
     project: "FreeGroup",
     projectUrl: "https://github.com/AIPMAndy/FreeGroup",
