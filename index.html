@@ -1,953 +1,416 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FreeGroup｜免费 AI 学习群入口，按主题选群直接加入</title>
-<meta name="description" content="免费 AI 学习群入口：按入门、求职、副业、IP、管理与 Agent 主题划分，选一个群直接加入；页面开源，改一个配置文件即可给一堆群做统一加入页。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B1611'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23BC9B6A' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23BC9B6A'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="FreeGroup · Learn AI with Andy">FreeGroup · Andy 的免费 AI 学习圈</title>
+<meta name="description" content="挑一个有空位的飞书学习群，和 Andy 一起交流 AI 工具、开发实战和学习笔记。">
+<meta name="theme-color" content="#fffaf0">
+<meta name="author" content="Andy">
+<link rel="canonical" href="https://aipmandy.github.io/FreeGroup/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FreeGroup · Andy 的免费 AI 学习圈">
+<meta property="og:site_name" content="FreeGroup">
+<meta property="og:url" content="https://aipmandy.github.io/FreeGroup/">
+<meta property="og:description" content="挑一个有空位的飞书学习群，和 Andy 一起交流 AI 工具、开发实战和学习笔记。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://aipmandy.github.io/FreeGroup/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FreeGroup · Andy 的免费 AI 学习圈">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aipmandy.github.io/FreeGroup/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"FreeGroup","url":"https://aipmandy.github.io/FreeGroup/","inLanguage":["zh-CN","en"]}</script>
 <style>
-/* ============================================================
-   FreeGroup · 样式
-   品牌色沿用 metaver.vip：墨 #1B1611 / 纸 #F7F3EA / 金 #BC9B6A
-   ============================================================ */
 
-:root {
-  --paper: #f7f3ea;
-  --paper-deep: #f1ead9;
-  --ink: #1b1611;
-  --ink-soft: #574c41;
-  --ink-faint: #8a7c6b;
-  --gold: #bc9b6a;
-  --gold-dark: #a97832;
-  --rule: #d8cdb8;
+*{box-sizing:border-box}
+:root{color-scheme:light;--mono:"SFMono-Regular",Menlo,Consolas,monospace;--serif:"Iowan Old Style",Georgia,"Songti SC","STSong","Noto Serif SC",serif}
+body{margin:0;font:16px/1.6 "Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote{margin:0}
+h1,h2,h3{line-height:1.22;text-wrap:balance}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:transparent;border-radius:8px;min-width:0}
+button,select,summary{cursor:pointer}button{min-height:42px;padding:7px 14px;font-size:14px;font-weight:600}
+button:disabled{cursor:default;opacity:.58}
+a{color:inherit;text-decoration:none;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #164fa0;outline-offset:3px}
+svg,img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{width:min(var(--max,1140px),90%);margin-inline:auto}
+.skip{position:fixed;top:-120px;left:8px;z-index:10;padding:12px;background:var(--ink);color:var(--bg)}
+.skip:focus{top:10px}
+.language{min-width:46px;font:600 14px/1.2 var(--mono);padding:7px 10px;border-radius:100px}
+.language:hover,.share:hover,.idline button:hover{background:var(--ink);color:var(--bg)}
+.connect,.idline,.out{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.connect{justify-content:space-between;font-size:14px;padding:28px 0;gap:18px;border-top:1px solid var(--line);color:var(--ink)}
+.idline code{font:bold 15px var(--mono);user-select:all;-webkit-user-select:all}
+.idline button,.share{font-size:13px;padding-inline:10px}
+.out{column-gap:20px}.out a{padding:11px 0}
+#copy-status:not(:empty){position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));z-index:30;background:var(--ink);color:var(--bg);width:max-content;max-width:90%;padding:12px 18px;box-shadow:0 6px 16px #0002;border-radius:10px;font-size:15px}
+#copy-status input{display:block;margin:10px 0 12px;width:100%;font-size:16px;padding:7px 10px;background:var(--bg);color:var(--ink)}
+#copy-status button{min-height:44px;border-color:currentColor}
+#copy-status :focus-visible{outline-color:var(--bg)}
+@media(max-width:580px){button,input,select{min-height:44px}select,input{font-size:16px}.out{column-gap:14px}.wrap{width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-  --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", STSong, SimSun, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+:root{--ink:#171e37;--bg:#fffaf0;--line:#dcd8c9;--muted:#555b6a;--max:1100px;--yellow:#ffbf29}
+header,.logo,.facts,.top,.pass,.capacity,#alt-wrap{display:flex;align-items:center;gap:22px}
+header{height:86px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.logo{gap:10px;font-weight:850;font-size:24px;letter-spacing:-1.1px;margin-right:auto}
+.logo i{width:26px;height:23px;border:2.5px solid;border-radius:50%;background:var(--yellow);box-shadow:5px 3px var(--ink);transform:rotate(-18deg)}
+.poster{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:68px 0 52px}
+.intro{padding-left:4%}
+#brand{font-weight:700;color:#374267;border-bottom:2px solid}
+h1{font-size:clamp(48px,5.55vw,78px);margin:20px 0;line-height:1.12;letter-spacing:-.065em;font-weight:850}
+#lead{max-width:440px;font-size:17px;color:#424557}
+.crew{display:block;width:90%;margin:20px 0}
+.facts{font-size:14px;color:var(--muted);gap:8px;flex-wrap:wrap}
+.facts b{color:var(--ink);font-size:21px}.facts b+b{margin-left:16px}
+.ticket{padding:34px 32px 18px;background:#fff;border:2px solid;border-radius:26px;box-shadow:6px 7px 0;min-width:0}
+h2{font-size:26px;letter-spacing:-1px}.top,.capacity,.pass{justify-content:space-between;gap:4px;flex-wrap:wrap}
+#join-aside{background:#fff2ca;font-weight:700;padding:5px 10px;border-radius:20px}
+#slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0 10px}
+.slot{border:1.5px solid var(--line);padding:12px 0 9px;border-radius:14px;line-height:1.35;transition:transform .15s}
+.slot:hover{transform:translateY(-3px);border-color:currentColor}
+.slot[aria-pressed=true]{background:var(--yellow);border:1.5px solid;box-shadow:0 3px 0}
+.slot b{display:block;font-size:23px;text-transform:uppercase}
+.slot span{font:13px var(--mono)}
+.capacity,.pass,#qr-card p,footer p,#reads-aside{font-size:13px;color:var(--muted)}
+#cta{display:block;text-align:center;background:var(--ink);color:white;font-size:17px;font-weight:700;padding:15px 8px;border-radius:14px;margin:22px 0 28px}
+#cta[aria-disabled=true]{opacity:.6}
+.stub{margin:0 -32px;padding:25px 32px 0;border-top:2px dashed #cbc9c0;position:relative}
+.stub:before,.stub:after{content:"";position:absolute;top:-13px;width:12px;height:24px;background:var(--bg);border:2px solid var(--ink)}
+.stub:before{left:-2px;border-radius:0 18px 18px 0;border-left:0}.stub:after{right:-2px;border-radius:18px 0 0 18px;border-right:0}
+#qr-card{display:grid;grid-template-columns:min(40%,144px) 1fr;align-items:center;gap:6%}
+#qr-img{height:auto;aspect-ratio:1;object-fit:contain}
+#qr-card p{margin-top:8px}
+.pass{margin-top:18px;font:12px var(--mono);letter-spacing:.08em}
+#alt-wrap{padding:18px 26px;background:#f0eddc;border-radius:16px;justify-content:center;flex-wrap:wrap;gap:14px;font-size:15px}
+#alt-id{font-weight:bold;user-select:all}#alt-wrap button{background:white}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:50px 8%;padding:64px 0}
+.extras h2{margin-bottom:22px}.extras p,.extras li,dd{color:#494e60}
+dt{font-weight:bold;margin-top:10px}ol{padding-inline-start:22px}li{margin:12px 0}
+#reads{padding:0;list-style:none}#reads a{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--ink)}
+#reads small{font-weight:400;flex-shrink:0}#reads-more{font-weight:bold}
+footer p{padding:18px 0}
+@media(max-width:930px){.poster{gap:4%;grid-template-columns:.85fr 1fr}.intro{padding:0}.ticket{padding:24px 18px 14px}.stub{margin:0 -18px;padding:20px 18px 0}}
+@media(max-width:775px){header{height:65px;gap:14px}.logo{font-size:20px}.poster,.extras{display:block}.poster{padding:22px 0}.intro{position:relative}h1{font-size:clamp(35px,10.4vw,51px);margin:8px 0 12px}.crew{position:absolute;right:0;top:18px;width:min(41%,268px)}.ticket{margin:20px 5px 4px 0;box-shadow:4px 5px 0;padding-top:18px}.facts{margin-top:8px;font-size:12px;gap:5px}.facts b{font-size:16px}.facts b+b{margin-left:6px}#brand,#lead{font-size:14px}h2{font-size:21px}#slots{margin:14px 0 9px;gap:6px}.slot{padding:6px 0}.slot b{font-size:19px}.capacity{font-size:12px}#cta{margin:12px 0 20px;padding:12px 3px;font-size:16px}#qr-card{grid-template-columns:35% 1fr}#qr-card p{margin-top:3px;font-size:12px}.pass{margin-top:8px;font-size:11px;letter-spacing:0}#alt-wrap{gap:8px;padding:14px 10px}.extras{padding:8px 0}.extras section{padding:28px 0;border-bottom:1px solid var(--line)}.extras h2{margin-bottom:10px}}
+@media(max-width:500px){.topics{display:none}.crew{top:36px;width:43%}#join-aside{font-size:12px}html:lang(en) h1{font-size:10vw}}
+
+
+@media(max-width:790px){
+  header a{min-height:44px;display:inline-flex;align-items:center;gap:5px}
+  header nav a{justify-content:center;min-width:44px}
 }
-
-* { box-sizing: border-box; }
-
-html { -webkit-text-size-adjust: 100%; }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+#project-note:not(:empty)::before{content:" · "}
+#group-load{padding-block:10px 18px}
+/* Keep the intro, ticket and following content in place while the group data loads. */
+main:has(#group-load[data-pending]){min-block-size:100svh}
+.intro:has(.facts[hidden])::after{content:"";display:block;font-size:21px;block-size:1lh}
+.ticket:has(#group-load[data-pending]){min-block-size:26.5rem}
+#group-load[data-pending]::after{
+  content:"";display:block;margin-top:24px;border-radius:14px;block-size:16rem;
+  background:repeating-linear-gradient(90deg,#f1eee5 0 calc(20% - 6px),transparent calc(20% - 6px) 20%) 0 0/100% 24% no-repeat,
+    linear-gradient(#f1eee5 0 0) 0 39%/64% 5% no-repeat,
+    linear-gradient(#f7f5ed 0 0) 0 60%/100% 17% no-repeat,
+    linear-gradient(#f1eee5 0 0) 0 100%/26% 24% no-repeat,
+    linear-gradient(#f7f5ed 0 0) 85% 87%/55% 5% no-repeat,
+    linear-gradient(#f7f5ed 0 0) 70% 96%/45% 5% no-repeat
 }
-
-/* 纸面肌理：极淡的横向纹路，只在视觉上成立，不承载信息 */
-body::before {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  content: "";
-  background-image: repeating-linear-gradient(0deg, rgba(27, 22, 17, 0.014) 0 1px, transparent 1px 3px);
+@media(min-width:776px){
+  .ticket:has(#group-load[data-pending]),.ticket:has(#group-picker:not([hidden]) #qr-card:not([hidden])){min-block-size:34.5rem}
+  #group-load[data-pending]::after{block-size:22rem}
 }
-
-.sheet {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 0 22px 46px;
+@media(max-width:775px){
+  .intro:has(.facts[hidden])::after{font-size:16px;margin-top:8px}
 }
-
-/* ---------- 页眉 ---------- */
-.masthead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 20px 0 12px;
-  border-bottom: 1px solid var(--rule);
+#retry-groups{margin-top:10px;background:var(--yellow);border-color:var(--ink)}
+#qr-error{font-size:14px;line-height:1.55}
+#qr-cap{text-wrap:balance}
+#slots button{font-variant-numeric:tabular-nums}
+@media(max-width:775px){
+  .pass{font-size:12px}
+  header a{min-width:44px;justify-content:center}
+  #reads li{margin:5px 0}
+  #reads a,#reads-more{min-height:44px;align-items:center}
+  #reads-more{display:inline-flex}
 }
-
-.masthead-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12.5px;
-  letter-spacing: 0.04em;
-  color: var(--ink-soft);
+@media(max-width:360px){
+  #qr-cap{font-size:15px}
+  .pass{gap:8px}
+  .pass .share{width:100%}
 }
-
-.masthead-brand svg { width: 13px; height: 13px; flex: 0 0 auto; }
-
-.masthead-tag {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.masthead-tag:hover { color: var(--gold-dark); }
-
-/* ---------- 主标题 ---------- */
-.hero { padding: 40px 0 0; }
-
-.hero h1 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(38px, 12vw, 56px);
-  font-weight: 600;
-  line-height: 1.14;
-  letter-spacing: -0.01em;
-}
-
-.hero h1 em {
-  font-style: normal;
-  color: var(--gold-dark);
-}
-
-.hero-lead {
-  max-width: 30em;
-  margin: 20px 0 0;
-  font-size: 15.5px;
-  line-height: 1.85;
-  color: var(--ink-soft);
-}
-
-/* ---------- 数字条 ---------- */
-.figures {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 30px 0 0;
-  padding: 16px 0 14px;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-
-.figure { padding: 0 2px; }
-
-.figure + .figure { border-left: 1px solid var(--rule); padding-left: 16px; }
-
-.figure dt {
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  color: var(--ink-faint);
-}
-
-.figure dd {
-  margin: 3px 0 0;
-  font-family: var(--mono);
-  font-size: clamp(24px, 7vw, 30px);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.1;
-  color: var(--ink);
-}
-
-/* ---------- 加入区 ---------- */
-.join { padding: 34px 0 0; }
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.section-head h2 {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 19px;
-  font-weight: 600;
-}
-
-.section-head .aside {
-  font-size: 12px;
-  color: var(--ink-faint);
-}
-
-/* 群号选择 */
-.slots {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 7px;
-}
-
-.slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  min-height: 54px;
-  padding: 7px 2px;
-  font: inherit;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
-}
-
-.slot:hover { border-color: var(--gold); }
-
-.slot:focus-visible {
-  outline: 2px solid var(--gold-dark);
-  outline-offset: 2px;
-}
-
-.slot.is-on {
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
-}
-
-.slot.is-off {
-  color: var(--ink-faint);
-  background: var(--paper-deep);
-  border-color: var(--rule);
-  cursor: not-allowed;
-}
-
-.slot-mark {
-  font-family: var(--serif);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.slot-num {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.3;
-  opacity: 0.72;
-}
-
-/* 二维码卡：四角裁切记号是整页唯一刻意的装饰 */
-.qr-card {
-  position: relative;
-  margin: 20px 0 0;
-  padding: 22px;
-  background: #fffdf7;
-  border: 1px solid var(--rule);
-}
-
-.qr-card[hidden] { display: none; }
-
-.crop {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border: 1px solid var(--gold);
-}
-
-.crop.tl { top: 7px; left: 7px; border-right: 0; border-bottom: 0; }
-.crop.tr { top: 7px; right: 7px; border-left: 0; border-bottom: 0; }
-.crop.bl { bottom: 7px; left: 7px; border-right: 0; border-top: 0; }
-.crop.br { bottom: 7px; right: 7px; border-left: 0; border-top: 0; }
-
-.qr-shell {
-  display: flex;
-  justify-content: center;
-  padding: 6px 0;
-}
-
-.qr-img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: min(52vw, 214px);
-  max-height: 26vh;
-  object-fit: contain;
-  background: #fff;
-}
-
-.qr-cap {
-  margin: 10px 0 0;
-  font-size: 12.5px;
-  line-height: 1.6;
-  text-align: center;
-  color: var(--ink-faint);
-}
-
-.qr-side { display: none; }
-
-/* 主按钮 */
-.cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  width: 100%;
-  min-height: 54px;
-  margin-top: 14px;
-  padding: 0 18px;
-  font-family: var(--sans);
-  font-size: 15.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--paper);
-  text-align: center;
-  text-decoration: none;
-  background: var(--ink);
-  border: 1px solid var(--ink);
-  border-radius: 2px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.cta:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
-
-.cta svg { width: 15px; height: 15px; flex: 0 0 auto; }
-
-.cta.is-off {
-  color: var(--ink-faint);
-  background: var(--paper-deep);
-  border-color: var(--rule);
-  pointer-events: none;
-}
-
-.seat-note {
-  margin: 9px 0 0;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 0.02em;
-  color: var(--ink-faint);
-  text-align: center;
-}
-
-/* ---------- 群里有什么：账簿式两栏 ---------- */
-.offer { padding: 40px 0 0; }
-
-.ledger { margin: 0; border-top: 1px solid var(--rule); }
-
-.ledger-row {
-  display: grid;
-  grid-template-columns: 5.4em minmax(0, 1fr);
-  gap: 14px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.ledger-row dt {
-  font-family: var(--serif);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.ledger-row dd {
-  min-width: 0;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.75;
-  color: var(--ink-soft);
-}
-
-/* ---------- 群里在读 ---------- */
-.reads { padding: 40px 0 0; }
-.read-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
-.read-item { border-bottom: 1px solid var(--rule); }
-.read-item a {
-  display: grid;
-  grid-template-columns: 2.3em minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: baseline;
-  padding: 13px 0;
-  color: inherit;
-  text-decoration: none;
-}
-.read-item .num { font-family: var(--mono); font-size: 11.5px; color: var(--gold-dark); }
-.read-item .t { font-family: var(--serif); font-size: 15.5px; font-weight: 600; line-height: 1.6; }
-.read-item .n { font-size: 12.5px; color: var(--ink-faint); }
-.read-item a:hover .t { color: var(--gold-dark); }
-.reads-more { margin: 14px 0 0; font-size: 13.5px; color: var(--ink-soft); }
-.reads-more a { color: var(--gold-dark); text-decoration: none; border-bottom: 1px solid var(--gold); }
-@media (max-width: 520px) {
-  .read-item a { grid-template-columns: 2em minmax(0, 1fr); }
-  .read-item .n { display: none; }
-}
-
-/* ---------- 群规 ---------- */
-.rules { padding: 34px 0 0; }
-
-.rule-row {
-  margin: 0;
-  padding: 11px 0;
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: var(--ink-soft);
-  border-bottom: 1px solid var(--rule);
-}
-
-/* ---------- 主理人 ---------- */
-.owner { padding: 34px 0 0; }
-
-.owner-line {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(17px, 4.6vw, 20px);
-  line-height: 1.68;
-}
-
-.owner-note {
-  margin: 14px 0 0;
-  font-size: 14.5px;
-  line-height: 1.8;
-  color: var(--ink-soft);
-}
-
-.owner-contact {
-  margin: 14px 0 0;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.03em;
-  color: var(--gold-dark);
-}
-
-/* ---------- 页脚 ---------- */
-.colophon {
-  margin-top: 40px;
-  padding-top: 14px;
-  border-top: 1px solid var(--rule);
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--ink-faint);
-}
-
-.colophon a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--rule); }
-.colophon a:hover { color: var(--gold-dark); border-color: var(--gold); }
-
-.serial {
-  margin: 12px 0 0;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--rule);
-}
-
-/* 无脚本时的兜底 */
-.noscript {
-  margin: 0 0 20px;
-  padding: 14px 16px;
-  font-size: 13.5px;
-  line-height: 1.75;
-  color: var(--ink-soft);
-  background: #fffdf7;
-  border: 1px solid var(--gold);
-}
-
-/* ---------- 备用入口 ---------- */
-.alt-wrap {
-  margin-top: 26px;
-}
-
-.alt-wrap[hidden] { display: none; }
-
-.alt-divider {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--ink-faint);
-}
-
-.alt-divider::before,
-.alt-divider::after {
-  flex: 1 1 auto;
-  height: 1px;
-  content: "";
-  background: var(--rule);
-}
-
-.alt-body {
-  margin-top: 16px;
-  text-align: center;
-}
-
-.alt-title {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 16.5px;
-  font-weight: 600;
-}
-
-.alt-text {
-  margin: 7px 0 0;
-  font-size: 13.5px;
-  line-height: 1.8;
-  color: var(--ink-soft);
-}
-
-.alt-id {
-  display: inline-block;
-  margin-top: 6px;
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  color: var(--gold-dark);
-}
-
-.alt-qr {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 150px;
-  margin: 14px auto 0;
-  border: 1px solid var(--rule);
-}
-
-.alt-qr[hidden] { display: none; }
-
-/* ---------- 平板以上：二维码横排，左右分栏 ---------- */
-@media (min-width: 560px) {
-
-  .sheet { padding: 0 30px 56px; }
-
-  .hero { padding-top: 54px; }
-
-  .slots { gap: 10px; }
-
-  .slot { min-height: 62px; }
-
-  .qr-card { padding: 26px 26px 24px; }
-
-  .qr-layout {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 26px;
-  }
-
-  .qr-shell { padding: 0; }
-
-  .qr-img { max-width: 178px; max-height: none; }
-
-  .qr-cap { display: none; }
-
-  .qr-side { display: block; }
-
-  .qr-side h3 {
-    margin: 0 0 6px;
-    font-family: var(--serif);
-    font-size: 17px;
-    font-weight: 600;
-  }
-
-  .qr-side p {
-    margin: 0;
-    font-size: 13.5px;
-    line-height: 1.75;
-    color: var(--ink-soft);
-  }
-
-  .qr-side .steps {
-    margin: 12px 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--ink-faint);
-  }
-
-  .qr-side .steps li { display: flex; gap: 8px; }
-
-  .qr-side .steps .n {
-    flex: 0 0 auto;
-    width: 1.2em;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--gold);
-  }
-
-  .ledger-row { grid-template-columns: 6.2em minmax(0, 1fr); gap: 22px; }
-}
-
-@media (min-width: 860px) {
-  .sheet { max-width: 700px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
-}
-
-/* 手机上先给按钮，二维码作为备用 */
-@media (max-width: 559px) {
-  .join-stack { display: flex; flex-direction: column; }
-  .cta { order: -1; margin-top: 16px; }
-  .seat-note { order: 0; }
-  .qr-card { order: 1; margin-top: 16px; }
-}
+@media(prefers-reduced-motion:reduce){.slot:hover{transform:none}}
 </style>
-<link rel="canonical" href="https://aipmandy.github.io/FreeGroup/"><meta property="og:title" content="FreeGroup"><meta property="og:description" content="免费 AI 学习群，选一个群直接加入。"><meta property="og:type" content="website"><meta property="og:url" content="https://aipmandy.github.io/FreeGroup/"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy/AIPMAndy","https://x.com/AIPMAndy"],"jobTitle":"AI 产品与内容创作者"},{"@type":"WebSite","@id":"https://aipmandy.github.io/FreeGroup/#website","name":"FreeGroup","url":"https://aipmandy.github.io/FreeGroup/","inLanguage":"zh-CN","publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/FreeGroup/#webpage","name":"FreeGroup","url":"https://aipmandy.github.io/FreeGroup/","description":"免费 AI 学习群，选一个群直接加入。","inLanguage":"zh-CN","isPartOf":{"@id":"https://aipmandy.github.io/FreeGroup/#website"},"author":{"@id":"https://metaver.vip/#person"}}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreeGroup/llms.txt" title="llms.txt">
+<link rel="preload" as="script" href="config.js">
+<link rel="expect" href="#localized-ui" blocking="render">
 </head>
 <body>
-<main class="sheet">
-
-  <noscript>
-    <div class="noscript">群列表靠脚本渲染，你的浏览器关掉了 JavaScript，所以下面看不到群。打开 JS 后刷新，或直接在飞书里搜群名。</div>
-  </noscript>
-
-  <!-- ============ 页眉 ============ -->
-  <header class="masthead">
-    <a class="masthead-brand" id="brand" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#BC9B6A" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="#1B1611"/></svg>
-      <span>AI 酋长 Andy</span>
-    </a>
-    <a class="masthead-tag" href="https://github.com/AIPMAndy/FreeGroup" target="_blank" rel="noopener">FreeGroup · 开源</a>
-  </header>
-
-  <!-- ============ 标题 ============ -->
-  <section class="hero">
-    <h1>AI 学习圈<em>，</em><br>不收费的那种</h1>
-    <p class="hero-lead" id="lead"></p>
+<a class="skip" href="#join"><span data-en="Skip to group picker">跳到选群</span></a>
+<header class="wrap"><a class="logo" href="#join"><i aria-hidden="true"></i>FreeGroup</a><a class="topics" href="#reads-section" hidden><span data-en="Reading list">群里在读</span></a><a href="#rules" hidden><span data-en="Rules">群规</span></a><button type="button" class="language" id="language" aria-label="EN · Switch to English" lang="en">EN</button></header>
+<main class="wrap">
+<noscript>请启用 JavaScript 加载群列表。你也可以在微信搜索 AIPMAndy。</noscript>
+<div class="poster">
+  <section class="intro">
+    <a id="brand" href="https://metaver.vip/">Andy ↗</a>
+    <h1><span data-en="Learn AI">一起玩 AI，</span><br><span data-en="together.">进群聊聊。</span></h1>
+    <p id="lead" data-en="A free, Chinese-speaking community on Feishu. Bring an AI project, share a useful tool or work through a problem together.">和 Andy 一起交流 AI 工具、开发实战和学习笔记。这里是免费的飞书学习群。</p>
+    <svg class="crew" viewBox="0 0 486 222" fill="none" aria-hidden="true">
+      <ellipse cx="221" cy="207" rx="189" ry="8" fill="#e8ddbd"/>
+      <g stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="rotate(-9 121 110)">
+          <path d="M23 95Q23 31 126 29Q219 25 222 96Q225 166 136 168L72 199L80 161Q22 151 23 95Z" fill="#ffbf29"/>
+          <path d="M81 100q10 16 21 0M121 97q10 16 21 0M110 123q8 8 16-1"/>
+          <path d="M2 51L21 60M28 24L41 42"/>
+        </g>
+        <g transform="rotate(8 292 87)">
+          <path d="M202 75Q203 11 293 12Q394 11 390 78Q386 136 353 140L365 175L307 150Q205 160 202 75" fill="#8cb5fb"/>
+          <g fill="currentColor" stroke="none"><ellipse cx="269" cy="82" rx="6" ry="12"/><ellipse cx="311" cy="83" rx="6" ry="12"/></g>
+          <path d="M278 98Q289 112 299 98M389 17L401 3M405 39L429 33"/>
+        </g>
+        <g><path d="M155 155Q152 103 230 102Q305 100 304 153Q305 200 247 202L209 218L213 201Q153 199 155 155Z" fill="#ff7956"/>
+          <path d="M193 155Q201 138 210 155M242 155Q251 138 260 155M218 162q9 14 17 0"/>
+          <path d="M414 106q0 30-25 35q24 1 25 32q4-32 26-34q-22-3-26-33" fill="#ffbf29"/>
+        </g>
+      </g>
+    </svg>
+    <div class="facts" hidden><b id="fig-members"></b> <span data-en="members">位群友</span> <b id="fig-groups"></b> <span data-en="groups">个平行群</span> <b>¥0</b> <span data-en="to join">入群</span></div>
   </section>
-
-  <!-- ============ 数字 ============ -->
-  <dl class="figures">
-    <div class="figure">
-      <dt>群</dt>
-      <dd id="fig-groups">—</dd>
+  <section id="join" class="ticket">
+    <div id="group-load" role="status" data-pending>
+      <p id="group-message"><span data-en="Loading groups…">正在加载群列表…</span></p>
+      <button id="retry-groups" type="button" hidden><span data-en="Reload groups">重新加载群列表</span></button>
     </div>
-    <div class="figure">
-      <dt>成员</dt>
-      <dd id="fig-members">—</dd>
+    <div id="group-picker" hidden>
+    <div class="top"><h2><span data-en="Pick a group">选一个群</span></h2><small id="join-aside"></small></div>
+    <div id="slots" role="group" aria-label="飞书群" data-label="Feishu groups"></div>
+    <div class="capacity"><span id="seat-note" aria-live="polite"></span> <span><span data-en="Join just one group">每人限进一个群</span></span></div>
+    <a id="cta" target="_blank" rel="noopener noreferrer"><span id="cta-text"></span> ↗</a>
+    <div class="stub">
+      <div id="qr-card"><img id="qr-img" width="144" height="144" alt=""><div><b id="qr-cap"></b><p><span data-en="Scan with Feishu on desktop. On a phone, tap the button to open the invite.">电脑上用飞书扫码。手机上点上方按钮，用飞书打开邀请。</span></p></div></div>
+      <p id="qr-error" role="status" hidden><span data-en="The QR code could not load. Use the Feishu invite above.">二维码加载失败，可用上方按钮打开飞书邀请。</span></p>
+      <div class="pass"><span id="serial"></span><button class="share" type="button" data-copy="link"><span data-en="Copy link">复制链接</span></button></div>
     </div>
-    <div class="figure">
-      <dt>费用</dt>
-      <dd>0</dd>
-    </div>
-  </dl>
-
-  <!-- ============ 加入 ============ -->
-  <section class="join">
-    <div class="section-head">
-      <h2>选一个群</h2>
-      <span class="aside" id="join-aside">自动挑人最少的</span>
-    </div>
-
-    <div class="slots" id="slots" role="group" aria-label="选择要加入的群"></div>
-
-    <div class="join-stack">
-      <a class="cta" id="cta" href="#">
-        <span id="cta-text">加入群聊</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12.5 5.5 19 12l-6.5 6.5"/></svg>
-      </a>
-      <p class="seat-note" id="seat-note">—</p>
-
-      <div class="qr-card" id="qr-card">
-        <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
-        <div class="qr-layout">
-          <div class="qr-shell">
-            <img class="qr-img" id="qr-img" src="" alt="群二维码">
-          </div>
-          <div class="qr-side">
-            <h3 id="qr-side-title">飞书扫码入群</h3>
-            <p id="qr-side-text">扫的是你选中的那个群。群满了就换旁边一个，别重复占位。</p>
-            <ul class="steps">
-              <li><span class="n">1</span><span>手机：直接点上面的按钮，唤起飞书</span></li>
-              <li><span class="n">2</span><span>电脑：用飞书扫左边的二维码</span></li>
-              <li><span class="n">3</span><span>还没装飞书？下载后用手机号注册即可</span></li>
-            </ul>
-          </div>
-        </div>
-        <p class="qr-cap" id="qr-cap">电脑上用飞书扫这个码<br>手机直接点上面的按钮</p>
-      </div>
-    </div>
-
-    <div class="alt-wrap" id="alt-wrap" hidden>
-      <div class="alt-divider"><span id="alt-divider">或者</span></div>
-      <div class="alt-body">
-        <p class="alt-title" id="alt-title"></p>
-        <p class="alt-text" id="alt-text"></p>
-        <span class="alt-id" id="alt-id"></span>
-        <img class="alt-qr" id="alt-qr" src="" alt="微信二维码" hidden>
-      </div>
     </div>
   </section>
-
-  <!-- ============ 群里有什么 ============ -->
-  <section class="offer">
-    <div class="section-head">
-      <h2>群里有什么</h2>
-      <span class="aside">不发课程表，只发过程</span>
-    </div>
-    <dl class="ledger" id="ledger"></dl>
-  </section>
-
-  <!-- ============ 群里在读 ============ -->
-  <section class="reads" id="reads-section" hidden>
-    <div class="section-head">
-      <h2 id="reads-title">群里在读</h2>
-      <span class="aside" id="reads-aside"></span>
-    </div>
-    <ol class="read-list" id="reads"></ol>
-    <p class="reads-more" id="reads-more" hidden></p>
-  </section>
-
-  <!-- ============ 群规 ============ -->
-  <section class="rules">
-    <div class="section-head"><h2>三条群规</h2></div>
-    <div id="rules"></div>
-  </section>
-
-  <!-- ============ 主理人 ============ -->
-  <section class="owner">
-    <div class="section-head"><h2>谁在管这个群</h2></div>
-    <p class="owner-line" id="owner-line"></p>
-    <p class="owner-note" id="owner-note"></p>
-    <p class="owner-contact" id="owner-contact"></p>
-  </section>
-
-  <!-- ============ 页脚 ============ -->
-  <footer class="colophon">
-    <p id="colophon-note" style="margin:0"></p>
-    <p class="serial" id="serial" style="margin:12px 0 0"></p>
-  </footer>
-
+</div>
+<aside id="alt-wrap" hidden><b id="alt-title"></b><p id="alt-text"></p><code id="alt-id"></code><button type="button" data-copy="wechat"><span data-en="Copy WeChat ID">复制微信号</span></button><img id="alt-qr" width="120" alt="WeChat QR" hidden></aside>
+<div class="extras" hidden>
+  <section><h2><span data-en="What we do">一起做什么</span></h2><dl id="ledger"></dl></section>
+  <section id="reads-section" hidden><h2 id="reads-title"></h2><p id="reads-aside"></p><ol id="reads"></ol><a id="reads-more"></a></section>
+  <section id="rules"><h2><span data-en="House rules">入群约定</span></h2><ol id="rules-list"></ol></section>
+  <section><h2><span data-en="Your host">主理人</span></h2><p id="owner-line"></p><p id="owner-note"></p><p id="owner-contact"></p></section>
+</div>
 </main>
-
+<footer class="wrap"><p><a id="project" href="https://github.com/AIPMAndy/FreeGroup">FreeGroup</a> · MIT<span id="project-note"></span></p><div class="connect">
+  <div class="idline"><span data-en="WeChat">微信</span> <code id="wechat-id" dir="ltr">AIPMAndy</code> <button data-copy="wechat" type="button" id="copy-wechat"><span data-en="Copy WeChat ID">复制微信号</span></button></div>
+  <div class="out"><a href="https://x.com/AIPMAndy">X · @AIPMAndy ↗</a><a href="https://metaver.vip/"><span data-en="Andy’s website">Andy 个人官网</span> ↗</a><a href="https://www.a6no1.cn/"><span data-en="Company website">星觉科技 · 公司官网</span> ↗</a><a href="https://github.com/AIPMAndy/FreeGroup">GitHub ↗</a></div>
+</div></footer>
+<div id="copy-status" role="status" aria-live="polite"></div>
+<script>
+const locale = (() => {
+  const key = "FreeGroup.language";
+  let en = !/^zh/i.test(navigator.languages?.[0] || navigator.language || 'zh');
+  try {
+    const stored = localStorage.getItem(key);
+    if (stored === 'zh' || stored === 'en') en = stored === 'en';
+  } catch {}
+  const switcher = document.getElementById('language');
+  const choose = (zh, english) => en ? english : zh;
+  const originals = new WeakMap();
+  const hints = new Map(Array.from(document.querySelectorAll('[data-placeholder]'), node => [node,node.placeholder]));
+  function paint() {
+    document.documentElement.lang = choose('zh-CN','en');
+    switcher.textContent = choose('EN','中文');
+    switcher.lang = choose('en','zh-CN');
+    switcher.setAttribute('aria-label', choose('EN · Switch to English','中文 · 切换到中文'));
+    hints.forEach((hint,node)=>node.placeholder=choose(hint,node.dataset.placeholder));
+    document.querySelectorAll('[data-en], [data-label]').forEach(node => {
+      const attr = node.hasAttribute('data-en') ? 'textContent' :
+        'aria-label';
+      if (!originals.has(node)) originals.set(node, attr === 'textContent' ? node.textContent : node.getAttribute(attr));
+      const next = choose(originals.get(node), node.dataset.en ?? node.dataset.label);
+      if (attr === 'textContent') node.textContent = next;
+      else node.setAttribute(attr, next);
+    });
+    document.dispatchEvent(new Event('site-language'));
+  }
+  switcher.addEventListener('click', () => {
+    en = !en;
+    try { localStorage.setItem(key, choose('zh','en')); } catch {}
+    document.getElementById('copy-status').replaceChildren();
+    paint();
+  });
+  paint();
+  let timeout;
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('[data-copy]');
+    if (!button) return;
+    const id = button.dataset.copy === 'wechat';
+    const text = id ? document.getElementById('wechat-id').textContent : location.href;
+    const status = document.getElementById('copy-status');
+    clearTimeout(timeout);
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = id ? choose('已复制微信号','WeChat ID copied') : choose('链接已复制','Link copied');
+      timeout = setTimeout(() => status.replaceChildren(), 2400);
+    } catch {
+      status.textContent = choose('复制失败，请手动复制','Select and copy manually');
+      const field = document.createElement('input');
+      field.readOnly = true;
+      field.value = text;
+      field.setAttribute('aria-label',status.textContent);
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = choose('关闭','Close');
+      close.onclick = () => { status.replaceChildren(); button.focus(); };
+      field.onkeydown = close.onkeydown = e => {
+        if (e.key === 'Escape') { e.preventDefault(); close.click(); }
+      };
+      status.append(field, close);
+      field.focus({preventScroll:true});
+      field.select();
+    }
+  });
+  return choose;
+})();
+</script>
+<span id="localized-ui" hidden></span>
 <script src="config.js"></script>
 <script>
-(function () {
-  "use strict";
-
-  var C = window.FREEGROUP;
-  if (!C || !Array.isArray(C.groups) || !C.groups.length) {
-    document.body.innerHTML = '<p style="padding:48px 24px;font:16px/1.7 sans-serif">没有读到 config.js，或者 groups 是空的。</p>';
+const config = window.FREEGROUP || {};
+const byId = id => document.getElementById(id);
+const groups = Array.isArray(config.groups) ? config.groups : [];
+const seats = g => Math.max(0, Number(g.capacity) - Number(g.members));
+const available = g => g.status === 'open' && seats(g) > 0 && !!g.url;
+const recommended = groups.filter(available).sort((a,b) => a.members-b.members)[0];
+const params = new URL(location.href);
+let selected = groups.find(g => g.id === params.searchParams.get('group') && available(g)) || recommended || groups[0];
+const put = (id,text) => byId(id).textContent = text || '';
+const slots = groups.map(g => {
+  const button = document.createElement('button');
+  button.className = 'slot';
+  button.append(document.createElement('b'),document.createElement('span'));
+  button.firstChild.textContent = String(g.id).toUpperCase();
+  button.addEventListener('click', () => {
+    selected = g;
+    params.searchParams.set('group', g.id);
+    params.hash = location.hash;
+    if (location.protocol!=='file:') history.replaceState(null,'',params);
+    showGroup();
+  });
+  byId('slots').append(button);
+  return button;
+});
+byId('retry-groups').onclick=()=>location.reload();
+byId('qr-img').addEventListener('error',()=>{
+  if (byId('qr-card').hidden) return;
+  byId('qr-card').hidden=true;
+  byId('qr-error').hidden=false;
+});
+function showGroup(){
+  const g = selected;
+  put('join-aside', recommended ? locale('推荐 '+recommended.id.toUpperCase()+' 群','Suggested · '+recommended.id.toUpperCase()) : locale('暂无空位','No openings'));
+  const cta = byId('cta');
+  if (!g) {
+    cta.hidden = byId('qr-card').hidden = true;
     return;
   }
-
-  var site = C.site || {};
-  var groups = C.groups;
-
-  /* ---------- 文本 ---------- */
-  document.title = site.title || "FreeGroup";
-  if (site.lead) document.getElementById("lead").textContent = site.lead;
-  if (site.brand) document.querySelector(".masthead-brand span").textContent = site.brand;
-  if (site.brandUrl) document.getElementById("brand").setAttribute("href", site.brandUrl);
-
-  /* 数字全部从配置算出来，不写死 */
-  var totalMembers = groups.reduce(function (sum, g) { return sum + (Number(g.members) || 0); }, 0);
-  var openGroups = groups.filter(function (g) { return g.status === "open"; });
-  document.getElementById("fig-groups").textContent = groups.length;
-  document.getElementById("fig-members").textContent = totalMembers.toLocaleString("zh-CN");
-
-  /* ---------- 群选择 ---------- */
-  var slotsRoot = document.getElementById("slots");
-  var qrCard = document.getElementById("qr-card");
-  var qrImg = document.getElementById("qr-img");
-  var cta = document.getElementById("cta");
-  var ctaText = document.getElementById("cta-text");
-  var seatNote = document.getElementById("seat-note");
-  var aside = document.getElementById("join-aside");
-  var buttons = [];
-  var current = -1;
-  var anyOpen = openGroups.length > 0;
-
-  function remaining(g) {
-    return Math.max(0, (Number(g.capacity) || 0) - (Number(g.members) || 0));
+  const letter = String(g.id).toUpperCase();
+  const title = locale(g.name, g.nameEn || 'AI Circle '+letter);
+  const usable = available(g);
+  put('seat-note',usable ? locale('余 '+seats(g)+' 席，共 '+g.capacity+' 席',seats(g)+' of '+g.capacity+' seats left') : locale('暂不可加入','Unavailable'));
+  put('cta-text', usable ? locale('加入 '+g.name,'Join '+title+' on Feishu') : locale('暂不可加入','Unavailable'));
+  if (usable) cta.href = g.url;
+  else cta.removeAttribute('href');
+  cta.setAttribute('aria-disabled',String(!usable));
+  byId('qr-error').hidden = true;
+  byId('qr-card').hidden = !usable || !g.qr;
+  if(usable && g.qr){
+    byId('qr-img').src = g.qr;
+    byId('qr-img').alt = title+locale(' 飞书群二维码',' Feishu QR code');
+    put('qr-cap',locale('扫码加入 '+letter+' 群','Scan for '+title.replace(/ (\S+)$/, '\u00a0$1')));
   }
-
-  function select(index) {
-    var g = groups[index];
-    if (!g) return;
-    current = index;
-
-    var usable = g.status === "open";
-
-    if (g.url && usable) {
-      cta.setAttribute("href", g.url);
-      cta.target = "_blank";
-      cta.rel = "noopener";
-      cta.classList.remove("is-off");
-    } else {
-      cta.setAttribute("href", "javascript:void(0)");
-      cta.classList.add("is-off");
-    }
-
-    ctaText.textContent = usable
-      ? "加入 " + g.name
-      : (anyOpen ? "这个群满了，换一个" : "全部满员了，等新群");
-
-    if (usable) {
-      seatNote.textContent = "还剩 " + remaining(g) + " 席 / 上限 " + g.capacity;
-    } else {
-      seatNote.textContent = g.status === "full" ? "已满 " + g.capacity + " / " + g.capacity : "暂停加入";
-    }
-
-    if (g.qr) {
-      qrImg.setAttribute("src", g.qr);
-      qrImg.setAttribute("alt", g.name + " 的群二维码");
-      qrCard.removeAttribute("hidden");
-      document.getElementById("qr-cap").innerHTML =
-        "电脑上用飞书扫这个码<br>手机直接点上面的按钮";
-    } else {
-      qrCard.setAttribute("hidden", "hidden");
-    }
-
-    buttons.forEach(function (btn, i) {
-      var on = i === index;
-      btn.classList.toggle("is-on", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  }
-
-  groups.forEach(function (g, index) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "slot" + (g.status === "open" ? "" : " is-off");
-    btn.setAttribute("aria-pressed", "false");
-    btn.setAttribute("aria-label", g.name);
-
-    var mark = document.createElement("span");
-    mark.className = "slot-mark";
-    mark.textContent = g.id || (index + 1);
-
-    var num = document.createElement("span");
-    num.className = "slot-num";
-    num.textContent = g.status === "open" ? g.members : "满";
-
-    btn.appendChild(mark);
-    btn.appendChild(num);
-    btn.addEventListener("click", function () { select(index); });
-
-    slotsRoot.appendChild(btn);
-    buttons.push(btn);
+  put('serial','FREEGROUP / '+letter+' · '+g.members+' / '+g.capacity);
+  slots.forEach((button,i) => {
+    const item = groups[i];
+    const value = available(item) ? item.members : (item.status==='closed'?locale('暂停','Closed'):locale('已满','Full'));
+    button.lastChild.textContent = value;
+    button.disabled = !available(item);
+    button.setAttribute('aria-description',locale(item.name+'，'+value+(available(item)?' 人':''),'Group '+item.id+', '+value+(available(item)?' members':'')));
+    button.setAttribute('aria-pressed', String(item===g));
   });
-
-  /* 默认落在人最少的可用群；全满就退回第一个，让按钮自己说明状态 */
-  if (openGroups.length) {
-    var lightest = openGroups.reduce(function (a, b) {
-      return (a.members || 0) <= (b.members || 0) ? a : b;
-    });
-    select(groups.indexOf(lightest));
-  } else {
-    aside.textContent = "全部满员";
-    select(0);
+}
+function render() {
+  const {site={},owner={},reads={},alt={},footer={}} = config;
+  byId('group-load').removeAttribute('data-pending');
+  if (!groups.length) {
+    const missing=!Array.isArray(config.groups);
+    put('group-message',missing
+      ? locale('群列表加载失败。请重试，或复制下方微信号联系 Andy。','Could not load the groups. Try again or copy Andy’s WeChat ID below.')
+      : locale('目前没有可选的群。可复制下方微信号联系 Andy。','No groups are listed. You can reach Andy on WeChat below.'));
+    byId('retry-groups').hidden=!missing;
+    return;
   }
-
-  /* ---------- 备用入口 ---------- */
-  var alt = C.alt || {};
-  if (alt.enabled) {
-    var altWrap = document.getElementById("alt-wrap");
-    if (alt.divider) document.getElementById("alt-divider").textContent = alt.divider;
-    if (alt.title) document.getElementById("alt-title").textContent = alt.title;
-    if (alt.text) document.getElementById("alt-text").textContent = alt.text;
-    if (alt.id) document.getElementById("alt-id").textContent = alt.id;
-    if (alt.qr) {
-      var altQr = document.getElementById("alt-qr");
-      altQr.setAttribute("src", alt.qr);
-      altQr.setAttribute("alt", "微信二维码");
-      altQr.removeAttribute("hidden");
-    }
-    altWrap.removeAttribute("hidden");
+  byId('group-load').hidden=true;
+  byId('group-picker').hidden=false;
+  document.querySelector('.facts').hidden=false;
+  document.querySelector('.extras').hidden=false;
+  document.querySelector('header .topics').hidden=!reads.title || !reads.items?.length;
+  document.querySelector('header [href="#rules"]').hidden=!config.rules?.length;
+  if (site.title) document.title = locale('FreeGroup · '+site.title,'FreeGroup · Learn AI with Andy');
+  byId('brand').href=site.brandUrl || 'https://metaver.vip/';
+  put('brand',locale(site.brand,'Hosted by Andy')+' ↗');
+  if (site.lead && document.documentElement.lang==='zh-CN') put('lead',site.lead);
+  put('fig-groups',groups.length);
+  put('fig-members',groups.reduce((s,g)=>s+Number(g.members),0));
+  showGroup();
+  byId('alt-wrap').hidden = !alt.enabled;
+  if(alt.enabled){
+    put('alt-title',locale(alt.title,'No Feishu?'));
+    put('alt-text',locale(alt.text,'Add Andy on WeChat and mention “学习圈” for a WeChat invite.'));
+    put('alt-id',alt.id);
+    if(alt.id) put('wechat-id',alt.id);
+    if(alt.qr){byId('alt-qr').src=alt.qr;byId('alt-qr').hidden=false;}
   }
-
-  /* ---------- 群里有什么 ---------- */
-  var ledger = document.getElementById("ledger");
-  (C.offer || []).forEach(function (item) {
-    var row = document.createElement("div");
-    row.className = "ledger-row";
-
-    var dt = document.createElement("dt");
-    dt.textContent = item.title;
-
-    var dd = document.createElement("dd");
-    dd.textContent = item.text;
-
-    row.appendChild(dt);
-    row.appendChild(dd);
-    ledger.appendChild(row);
+  const offers = [['Daily discoveries','New models, small experiments and working setups.'],['Help with a bug','Ask a question and share the error without any private data.'],['Practice together','Occasional workshops walk through a complete task.'],['Behind the scenes','See the steps from choosing a topic to shipping a project.']];
+  byId('ledger').replaceChildren();
+  (config.offer || []).forEach((o,i)=>{
+    const dt=document.createElement('dt'),dd=document.createElement('dd');
+    dt.textContent=locale(o.title,offers[i]?.[0]||o.title);
+    dd.textContent=locale(o.text,offers[i]?.[1]||o.text);
+    byId('ledger').append(dt,dd);
   });
-
-  /* ---------- 群里在读 ---------- */
-  var R = C.reads || {};
-  var readsSection = document.getElementById("reads-section");
-  var readsRoot = document.getElementById("reads");
-  if (R.title && (R.items || []).length) {
-    document.getElementById("reads-title").textContent = R.title;
-    document.getElementById("reads-aside").textContent = R.aside || "";
-    R.items.forEach(function (item, i) {
-      var li = document.createElement("li");
-      li.className = "read-item";
-      var a = document.createElement("a");
-      a.href = item.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      var num = document.createElement("span");
-      num.className = "num";
-      num.textContent = String(i + 1).padStart(2, "0");
-      var tt = document.createElement("span");
-      tt.className = "t";
-      tt.textContent = item.title;
-      var nn = document.createElement("span");
-      nn.className = "n";
-      nn.textContent = item.note || "";
-      a.appendChild(num); a.appendChild(tt); a.appendChild(nn);
-      li.appendChild(a);
-      readsRoot.appendChild(li);
-    });
-    if (R.more && R.more.url) {
-      var more = document.getElementById("reads-more");
-      var ma = document.createElement("a");
-      ma.href = R.more.url;
-      ma.target = "_blank";
-      ma.rel = "noopener";
-      ma.textContent = R.more.text || "看完整合集";
-      more.appendChild(ma);
-      more.removeAttribute("hidden");
-    }
-    readsSection.removeAttribute("hidden");
-  }
-
-  /* ---------- 群规 ---------- */
-  var rulesRoot = document.getElementById("rules");
-  (C.rules || []).forEach(function (text) {
-    var p = document.createElement("p");
-    p.className = "rule-row";
-    p.textContent = text;
-    rulesRoot.appendChild(p);
+  byId('reads-section').hidden = !reads.title || !reads.items?.length;
+  put('reads-title',locale(reads.title,'Reading list'));
+  put('reads-aside',locale(reads.aside,'Member guides in Chinese'));
+  byId('reads').replaceChildren();
+  const topics=[['GPT Pro','12 uses'],['Claude Pro','12 features'],['Muse','Video'],['Google AI Ultra','Compute and credits'],['Obsidian','Beyond notes']];
+  (reads.items || []).forEach((item,i)=>{
+    const li=document.createElement('li'),link=document.createElement('a'),note=document.createElement('small');
+    link.href=item.url;
+    link.textContent=locale(item.title,topics[i]?.[0]||item.title);
+    note.textContent=locale(item.note,topics[i]?.[1]||item.note)+' ↗';
+    link.append(note);li.append(link);byId('reads').append(li);
   });
+  byId('reads-more').hidden=!reads.more?.url;
+  if(reads.more?.url){byId('reads-more').href=reads.more.url;put('reads-more',locale(reads.more.text,'Read all guides')+' ↗');}
+  byId('rules-list').replaceChildren();
+  const rules=['One group per person. Choose another if a group fills up.','No ads, recruiting or unsolicited promotion.','Search past messages before asking.'];
+  (config.rules||[]).forEach((r,i)=>{
+    const li=document.createElement('li');li.textContent=locale(r,rules[i]||r);byId('rules-list').append(li);
+  });
+  put('owner-line',locale([owner.name,owner.line].filter(Boolean).join('，'),'Andy founded Xingjue AI and previously led AI products at Tencent and Baidu.'));
+  put('owner-note',owner.note);
+  put('owner-contact',locale(owner.contact,'WeChat · '+(alt.id||'AIPMAndy')));
+  if(footer.projectUrl)byId('project').href=footer.projectUrl;
+  put('project',footer.project || 'FreeGroup');
+  put('project-note',locale(footer.projectNote,'An open source community page.'));
+}
+document.addEventListener('site-language',render);
+render();
 
-  /* ---------- 主理人 ---------- */
-  var o = C.owner || {};
-  if (o.line) {
-    document.getElementById("owner-line").textContent =
-      (o.name ? o.name + "，" : "") + o.line;
-  }
-
-  var noteEl = document.getElementById("owner-note");
-  if (o.note) {
-    noteEl.textContent = o.note;
-  } else {
-    noteEl.setAttribute("hidden", "hidden");
-  }
-
-  if (o.contact) document.getElementById("owner-contact").textContent = o.contact;
-
-  /* ---------- 页脚 ---------- */
-  var f = C.footer || {};
-  if (f.project) {
-    document.getElementById("colophon-note").innerHTML =
-      '用 <a href="' + (f.projectUrl || "#") + '" target="_blank" rel="noopener">' + f.project +
-      '</a> 搭的。' + (f.projectNote || "");
-  }
-  document.getElementById("serial").textContent =
-    "fg · " + String(groups.length).padStart(2, "0") + " groups · " +
-    totalMembers + " members · license mit";
-})();
 </script>
 </body>
 </html>
