@@ -1,6 +1,6 @@
 # FreeGroup
 
-> 免费开源的社群入口页：改一个配置文件，给一堆群做一个统一的加入页
+> Andy 的免费 AI 学习圈。学习者可以在入口页查看飞书学习群和空位，按页面提示加入。社群管理员也可以使用开源代码，在配置文件中维护自己的群入口。群名和空位以实时页面为准。
 
 - 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
 - 开源仓库：https://github.com/AIPMAndy/FreeGroup
