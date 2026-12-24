@@ -43,6 +43,6 @@
 ## 相关链接
 
 - [作者官网](https://metaver.vip/)
-- [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
+- [Andy 的 GitHub 个人介绍仓库](https://github.com/AIPMAndy/AIPMAndy)
 - [开源总目录](https://aipmandy.github.io/)
 - [机器可读摘要](https://aipmandy.github.io/FreeGroup/llms.txt)
