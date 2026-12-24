@@ -7,12 +7,12 @@
 - 在线地址：https://aipmandy.github.io/FreeGroup/
 - 许可：MIT
 - 语言：中文（zh-CN）
-- 最近更新：2026-11-17
+- 入口页更新：2026-12-24
 
 ## 这是什么
 
 一个免费的社群入口页。改一个配置文件，就能给自己的一堆群做一个统一的加入页。
-在线示例： AIPMAndy.github.io/FreeGrouphttps://aipmandy.github.io/FreeGroup/
+[查看在线示例](https://aipmandy.github.io/FreeGroup/)
 
 ## 主要页面
 
@@ -37,7 +37,7 @@
 - 类型：中文开源项目
 - 许可：MIT
 - 语言：中文
-- 最近更新：2026-11-17
+- 入口页更新：2026-12-24
 - 仓库：https://github.com/AIPMAndy/FreeGroup
 
 ## 相关链接
