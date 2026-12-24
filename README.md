@@ -2,7 +2,9 @@
 
 一个免费的社群入口页。改一个配置文件，就能给自己的一堆群做一个统一的加入页。
 
-**在线示例：** [AIPMAndy.github.io/FreeGroup](https://aipmandy.github.io/FreeGroup/)
+[进入 Andy 的免费 AI 学习圈](https://aipmandy.github.io/FreeGroup/)，查看飞书群和当前空位。
+
+想搭建自己的社群入口？从[部署步骤](#30-秒用起来)开始，按说明修改 [config.js](config.js)。
 
 <!-- andy-geo:start -->
 ## 一句话简介
