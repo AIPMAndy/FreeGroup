@@ -197,7 +197,7 @@ main:has(#group-load[data-pending]){min-block-size:100svh}
     </div>
   </section>
 </div>
-<aside id="alt-wrap" hidden><b id="alt-title"></b><p id="alt-text"></p><code id="alt-id"></code><button type="button" data-copy="wechat"><span data-en="Copy WeChat ID">复制微信号</span></button><img id="alt-qr" width="120" alt="WeChat QR" hidden></aside>
+<aside id="alt-wrap" hidden><b id="alt-title"></b><p id="alt-text"></p><code id="alt-id"></code><button type="button" data-copy="wechat"><span data-en="Copy WeChat ID">复制微信号</span></button></aside>
 <div class="extras" hidden>
   <section><h2><span data-en="What we do">一起做什么</span></h2><dl id="ledger"></dl></section>
   <section id="reads-section" hidden><h2 id="reads-title"></h2><p id="reads-aside"></p><ol id="reads"></ol><a id="reads-more"></a></section>
@@ -374,7 +374,7 @@ function render() {
     put('alt-text',locale(alt.text,'Add Andy on WeChat and mention “学习圈” for a WeChat invite.'));
     put('alt-id',alt.id);
     if(alt.id) put('wechat-id',alt.id);
-    if(alt.qr){byId('alt-qr').src=alt.qr;byId('alt-qr').hidden=false;}
+    if(alt.qr&&byId('alt-qr')){byId('alt-qr').src=alt.qr;byId('alt-qr').hidden=false;}
   }
   const offers = [['Daily discoveries','New models, small experiments and working setups.'],['Help with a bug','Ask a question and share the error without any private data.'],['Practice together','Occasional workshops walk through a complete task.'],['Behind the scenes','See the steps from choosing a topic to shipping a project.']];
   byId('ledger').replaceChildren();
