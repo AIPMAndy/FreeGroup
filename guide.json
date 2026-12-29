@@ -1,0 +1,116 @@
+{
+  "question": "默认推荐哪个学习群？看到空位就一定能加入吗？",
+  "answer": "入口默认在开放、有加入链接且有余位的群中，推荐配置人数最少的一个。人数由维护者填写，页面余位只作参考。能否加入以飞书实际提示为准。",
+  "english": {
+    "question": "How is the recommended group chosen? Does a free seat guarantee entry?",
+    "answer": "The page recommends the least populated open group with an invite and room available. Counts are maintained manually. Feishu confirms whether a place is available."
+  },
+  "sources": [
+    {
+      "title": "查看选群区",
+      "url": "https://aipmandy.github.io/FreeGroup/#join"
+    },
+    {
+      "title": "社群说明",
+      "url": "https://aipmandy.github.io/FreeGroup/#rules"
+    },
+    {
+      "title": "配置说明",
+      "url": "https://github.com/AIPMAndy/FreeGroup/blob/main/README.md"
+    }
+  ],
+  "inputs": {
+    "group": "可选群编号。缺省或不可用时重新按开放状态、余位和人数判断。"
+  },
+  "outputs": [
+    "id",
+    "members",
+    "capacity",
+    "remaining",
+    "status",
+    "snapshot.observed"
+  ],
+  "example": {
+    "input": {
+      "group": "e"
+    },
+    "path": "?group=e#join",
+    "file": "guide.json",
+    "selector": "snapshot.groups[].id == e",
+    "expected": {
+      "id": "e",
+      "members": 85,
+      "capacity": 500,
+      "remaining": 415,
+      "status": "open"
+    },
+    "fileUrl": "https://aipmandy.github.io/FreeGroup/guide.json"
+  },
+  "errors": {
+    "full": "不返回可加入的承诺，回入口重新查看。",
+    "missing": "配置加载失败时返回暂不可确认，并保留公开入口。",
+    "stale": "快照无法替代飞书实时状态，禁止凭旧余位自动入群。"
+  },
+  "next": "只分享公开页。群邀请、二维码和个人信息不进入查询结果。加入操作由用户自行决定。",
+  "origin": "2026-12-29 读取公开配置。快照仅用于复算示例，未连接飞书或验证入群。",
+  "product": "FreeGroup",
+  "home": "https://aipmandy.github.io/FreeGroup/",
+  "help": "https://aipmandy.github.io/FreeGroup/llms.txt",
+  "exampleUrl": "https://aipmandy.github.io/FreeGroup/?group=e#join",
+  "access": {
+    "method": "GET",
+    "type": "public static files",
+    "login": false,
+    "writes": false,
+    "language": "zh-CN",
+    "scope": "仅查询公开信息，不获取账号权益或操作外部服务。"
+  },
+  "checkedOn": "2026-12-29",
+  "snapshot": {
+    "observed": "2026-12-29",
+    "source": "config.js",
+    "live": false,
+    "groups": [
+      {
+        "id": "a",
+        "members": 96,
+        "capacity": 500,
+        "status": "open",
+        "remaining": 404,
+        "listed": true
+      },
+      {
+        "id": "b",
+        "members": 99,
+        "capacity": 500,
+        "status": "open",
+        "remaining": 401,
+        "listed": true
+      },
+      {
+        "id": "c",
+        "members": 96,
+        "capacity": 500,
+        "status": "open",
+        "remaining": 404,
+        "listed": true
+      },
+      {
+        "id": "d",
+        "members": 98,
+        "capacity": 500,
+        "status": "open",
+        "remaining": 402,
+        "listed": true
+      },
+      {
+        "id": "e",
+        "members": 85,
+        "capacity": 500,
+        "status": "open",
+        "remaining": 415,
+        "listed": true
+      }
+    ]
+  }
+}

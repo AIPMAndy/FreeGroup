@@ -147,12 +147,23 @@ main:has(#group-load[data-pending]){min-block-size:100svh}
 <link rel="expect" href="#localized-ui" blocking="render">
 <script defer src="/FreeGroup/andyweb-visit.js"></script>
 <link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreeGroup/llms.txt" title="llms.txt">
+<link rel="describedby" type="application/json" href="guide.json" title="只读检索说明 · Read-only guide">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPageElement","@id":"https://aipmandy.github.io/FreeGroup/#quick-answer","url":"https://aipmandy.github.io/FreeGroup/#quick-answer","name":"默认推荐哪个学习群？看到空位就一定能加入吗？","text":"入口默认在开放、有加入链接且有余位的群中，推荐配置人数最少的一个。人数由维护者填写，页面余位只作参考。能否加入以飞书实际提示为准。","inLanguage":"zh-CN","citation":["https://aipmandy.github.io/FreeGroup/#join","https://aipmandy.github.io/FreeGroup/#rules","https://github.com/AIPMAndy/FreeGroup/blob/main/README.md"]}</script>
+<style>
+#quick-answer{color:#162039;background:#fff0bb;border-left:4px solid #243454;margin:28px 0;padding:20px clamp(16px,2.5vw,28px);text-align:left;scroll-margin-top:18px;overflow-wrap:anywhere;min-width:0}
+#quick-answer h2{color:#162039;font-size:clamp(19px,1.55vw,23px);line-height:1.38;letter-spacing:-.025em;margin:0 0 8px;font-weight:700}
+#quick-answer p{font-size:16px;line-height:1.7;margin:0;max-width:78ch;color:#162039}
+#quick-answer .guide-links{display:flex;gap:0 22px;flex-wrap:wrap;padding-top:8px}
+#quick-answer a{font-size:14px;line-height:1.4;font-weight:600;display:inline-flex;align-items:center;min-height:44px;color:#243454;text-decoration:underline;text-underline-offset:.22em}
+#quick-answer a:focus-visible{outline:3px solid #243454;outline-offset:3px}
+@media (scripting:none){#language,button[data-copy]{display:none}}
+</style>
+<style>@media (scripting:none){#group-load[data-pending]{display:none}.ticket:has(#group-load[data-pending]){min-block-size:0}.extras[hidden]{display:block!important;padding:16px 0 36px}.extras>section:not(#rules){display:none}#rules ol{padding-left:1.4em}#rules li{margin:10px 0}.intro:has(.facts[hidden])::after{display:none}#join p{line-height:1.65}}</style>
 </head>
 <body>
 <a class="skip" href="#join"><span data-en="Skip to group picker">跳到选群</span></a>
 <header class="wrap"><a class="logo" href="#join"><i aria-hidden="true"></i>FreeGroup</a><a class="topics" href="#reads-section" hidden><span data-en="Reading list">群里在读</span></a><a href="#rules" hidden><span data-en="Rules">群规</span></a><button type="button" class="language" id="language" aria-label="EN · Switch to English" lang="en">EN</button></header>
 <main class="wrap">
-<noscript>请启用 JavaScript 加载群列表。你也可以在微信搜索 AIPMAndy。</noscript>
 <div class="poster">
   <section class="intro">
     <a id="brand" href="https://metaver.vip/">Andy ↗</a>
@@ -180,6 +191,7 @@ main:has(#group-load[data-pending]){min-block-size:100svh}
     <div class="facts" hidden><b id="fig-members"></b> <span data-en="members">位群友</span> <b id="fig-groups"></b> <span data-en="groups">个平行群</span> <b>¥0</b> <span data-en="to join">入群</span></div>
   </section>
   <section id="join" class="ticket">
+    <noscript><p>2026-12-29 配置快照</p><p>A 群余 404 · B 群余 401 · C 群余 404 · D 群余 402 · E 群余 415 席。</p><p>以上为配置记录，加入前请启用脚本核对。请只选一个群。</p><p>你也可以在微信搜索 AIPMAndy。</p></noscript>
     <div id="group-load" role="status" data-pending>
       <p id="group-message"><span data-en="Loading groups…">正在加载群列表…</span></p>
       <button id="retry-groups" type="button" hidden><span data-en="Reload groups">重新加载群列表</span></button>
@@ -198,10 +210,15 @@ main:has(#group-load[data-pending]){min-block-size:100svh}
   </section>
 </div>
 <aside id="alt-wrap" hidden><b id="alt-title"></b><p id="alt-text"></p><code id="alt-id"></code><button type="button" data-copy="wechat"><span data-en="Copy WeChat ID">复制微信号</span></button></aside>
+<aside id="quick-answer" aria-labelledby="quick-question">
+<h2 id="quick-question"><span data-en="How is the recommended group chosen? Does a free seat guarantee entry?">默认推荐哪个学习群？看到空位就一定能加入吗？</span></h2>
+<p><span data-en="The page recommends the least populated open group with an invite and room available. Counts are maintained manually. Feishu confirms whether a place is available.">入口默认在开放、有加入链接且有余位的群中，推荐配置人数最少的一个。人数由维护者填写，页面余位只作参考。能否加入以飞书实际提示为准。</span></p>
+<div class="guide-links"><a href="#join"><span data-en="Group selector">查看选群区</span></a> <a href="#rules"><span data-en="House rules">社群说明</span></a> <a href="https://github.com/AIPMAndy/FreeGroup/blob/main/README.md"><span data-en="Setup notes (ZH)">配置说明</span></a> <a href="llms.txt"><span data-en="Reading guide (ZH)">检索说明</span></a> <a href="guide.json"><span data-en="Read-only JSON">机器可读 JSON</span></a></div>
+</aside>
 <div class="extras" hidden>
   <section><h2><span data-en="What we do">一起做什么</span></h2><dl id="ledger"></dl></section>
   <section id="reads-section" hidden><h2 id="reads-title"></h2><p id="reads-aside"></p><ol id="reads"></ol><a id="reads-more"></a></section>
-  <section id="rules"><h2><span data-en="House rules">入群约定</span></h2><ol id="rules-list"></ol></section>
+  <section id="rules"><h2><span data-en="House rules">入群约定</span></h2><ol id="rules-list"><li>一人只进一个群，群满换下一个，别重复占位。</li><li>不发广告，不拉人，不做任何形式的引流。</li><li>提问前先翻一下历史消息，大多数问题已经有人问过。</li></ol></section>
   <section><h2><span data-en="Your host">主理人</span></h2><p id="owner-line"></p><p id="owner-note"></p><p id="owner-contact"></p></section>
 </div>
 </main>
